@@ -26,5 +26,6 @@ no covering policy, when a policy does not allow an event the workflow declares,
 policy path no longer names a `pull_request_target` workflow. The live comparison reads the
 `ACTIONS_POLICY_TOKEN` secret, which needs repository administration read; without that
 secret the step is skipped with a warning and the offline drift tests still run in
-`scripts/ci.sh`.
+`scripts/ci.sh`. `scripts/apply_actions_policies.py` creates or updates the same policies
+from those files; see [Actions event policies](pull-request-target-policies.md) for the applied set.
 
