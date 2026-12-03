@@ -18,6 +18,7 @@ python3 scripts/release.py status
 Callable validation workflows:
 - `.github/workflows/validate.yml`
 - `.github/workflows/codeql.yml`
+- `.github/workflows/dependency-review.yml`
 
 ## Nightly validation and deployment
 
@@ -46,7 +47,7 @@ The release engine/client are vendored from `victron-venus/venus-os-ci-toolkit`.
 They are excluded from consumer-specific formatting/type policy. Application
 release workflows run the mandatory Release tooling contracts job; validation-only
 projects receive the local client, whose contracts run in the toolkit. Update the toolkit source and rerun
-`scripts/install_release.py`; `--check` detects drift.
+`venus-os-ci-toolkit/scripts/install_release.py`; `--check` detects drift.
 
 References: [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule),
 [protected environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments),
