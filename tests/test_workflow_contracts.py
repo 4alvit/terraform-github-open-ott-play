@@ -32,12 +32,12 @@ class ImmutableWorkflowTests(unittest.TestCase):
     def test_mutable_step_refs_are_rejected_without_manifest(self):
         for reference in ("actions/checkout@v7", "owner/action@main", "owner/action@abc1234"):
             with self.subTest(reference=reference), self.assertRaisesRegex(
-                ValueError, "immutable SHA"
+                ValueError, "full commit SHA"
             ):
                 self.validate({"steps": [{"uses": reference}]})
 
     def test_mutable_reusable_workflow_is_rejected_without_manifest(self):
-        with self.assertRaisesRegex(ValueError, "immutable SHA"):
+        with self.assertRaisesRegex(ValueError, "full commit SHA"):
             self.validate({"uses": "owner/repo/.github/workflows/ci.yml@main"})
 
     def test_mutable_docker_refs_are_rejected(self):
