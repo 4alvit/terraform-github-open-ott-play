@@ -56,9 +56,9 @@ check, so it exits non-zero when a policy still does not match its workflow.
 ## Boundaries
 
 - The tool creates and updates policies and never deletes one.
-- A policy that is inherited from above the repository, covers several paths, or
-  duplicates another policy for the same path stops the run for manual review
-  instead of being adopted or rewritten.
+- It only manages repositories policies named `Event allowlist for <file>`. A
+  policy it did not create, or one defined above the repository, is left untouched
+  and the drift check stays the judge of it.
 - Narrowing a workflow's `on` block is safe to apply; widening it requires the
   policy to allow the new event, which the validation step enforces.
 - Removing a policy returns the workflow to the default block. Delete it under the
