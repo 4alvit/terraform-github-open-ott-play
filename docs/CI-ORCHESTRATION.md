@@ -18,3 +18,13 @@ runs from the trusted base without executing PR code. BOT_PAT remains the merger
 The retained legacy Dependabot approval route uses GITHUB_TOKEN; ordinary reviewed
 PR approval uses the bot's BOT_PAT. New dependency PRs come from Renovate and follow
 the existing CI and approval policy.
+
+Actions policies that allow `pull_request_target` have no Terraform resource, so
+`scripts/check_actions_policies.py` compares every workflow `on` block with the live
+repository policies during validation. It fails when a `pull_request_target` workflow has
+no covering policy, when a policy does not allow an event the workflow declares, and when a
+policy path no longer names a `pull_request_target` workflow. The live comparison reads the
+`ACTIONS_POLICY_TOKEN` secret, which needs repository administration read; without that
+secret the step is skipped with a warning and the offline drift tests still run in
+`scripts/ci.sh`.
+
