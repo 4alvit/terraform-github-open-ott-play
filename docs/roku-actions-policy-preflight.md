@@ -37,6 +37,11 @@ The pinned reusable workflows check current GitHub metadata before reviews or
 merges. The preflight emits a report for review using read-only API requests.
 
 Before any later activation, run the preflight again against live metadata.
+
+This pilot is superseded for `ottplay-roku`: the repository now holds active
+policies for `auto-approve.yml`, `auto-merge.yml` and `automerge-label.yml`, so the
+zero-policy precondition stops the preflight by design. See
+[Actions event policies](pull-request-target-policies.md) for the applied set.
 Review the Evaluate observations with a trusted same-repository PR, including
 approval, required checks and label withdrawal. A fork must stay outside the
 automation's same-repository scope.
