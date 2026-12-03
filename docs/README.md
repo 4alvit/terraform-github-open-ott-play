@@ -9,7 +9,7 @@ policy and validation toolchain that check this source.
 - [Core required-check recovery](core-protection.md) — the desired `core_main` branch protection resource and its required-check routes.
 - [Optional GitHub governance](release-governance.md) — the additive `release-standards.tf` opt-in, its empty defaults and the activation file.
 - [Public software security policy](public-security.md) — the organization-owner bypass policy and the shared admin merge actor it is attached to.
-- [Roku Actions event policy preflight](roku-actions-policy-preflight.md) — check the exact workflows and inherited policy before reviewing the December 2 pilot.
+- [Roku Actions event policy (retired preflight)](roku-actions-policy-preflight.md) — the reviewed event sets behind the December 2 pilot, now expressed as active policies and checked by `scripts/check_actions_policies.py`.
 - [Actions event policies](pull-request-target-policies.md) — the active `pull_request_target` allowlist for all ten repositories, how it is derived from the workflow `on` blocks and how it is applied.
 
 ## Validation toolchain
