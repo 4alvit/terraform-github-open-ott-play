@@ -21,7 +21,7 @@ jobs:
       # Same setup-go pin the job used for the derivative compiler. The ladder
       # installs it before preparation; the conditional build below still only
       # runs when provider qualification is required.
-      go-version: "1.27.4"
+      go-version: "1.27.5"
       suite-timeout-minutes: 60
       # Everything the suite needs installed, in the order the job installed it.
       setup-command: |
