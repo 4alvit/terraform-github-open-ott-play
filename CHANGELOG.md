@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Update the disclosed local provider to 6.13.0-openssf.4, built with Go 1.27.5 and x/net 0.64.0. This addresses the Go standard library advisories GO-2026-7037, GO-2026-7038, GO-2026-7039, GO-2026-7049, GO-2026-7051 and GO-2026-7052 and the x/net copies of GO-2026-7051 and GO-2026-7052, preserving the complete source-qualified lock graph; existing HCP providers and infrastructure are unchanged.
 - Add discovery topics to `ottplay-control-server`, `ottplay-core`, `ottplay-web-vitrine` and `ottplay-android` through dedicated `github_repository_topics` resources, so the projects can be found by their language, platform and playback use case.
 
 - Reconcile two live differences: keep issues enabled on the organization profile repository and declare the permanent organization-owner bypass that the LG native ruleset already has.
