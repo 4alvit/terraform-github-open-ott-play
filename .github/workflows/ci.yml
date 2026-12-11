@@ -7,3 +7,7 @@ permissions:
 jobs:
   validate:
     uses: ./.github/workflows/validate.yml
+    # validate.yml declares these; the ladder's closer needs actions: write.
+    permissions:
+      contents: read
+      actions: write
