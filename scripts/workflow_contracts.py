@@ -729,10 +729,10 @@ def validate(directory: Path, *, actions_only=False) -> None:
     validate_codeql(workflows)
     validate_codeql_update_metadata(sources)
     validate_generator_pins(directory, workflows)
-    validate_sonar_multicriteria(directory)
-    validate_sonar_organization(directory, policy["repository"])
     if actions_only:
         return
+    validate_sonar_multicriteria(directory)
+    validate_sonar_organization(directory, policy["repository"])
     validate_automatic_push_admission(policy, workflows)
     visited = validate_graph(workflows, policy["validation_workflows"])
     for filename, workflow in workflows.items():
