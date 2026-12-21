@@ -87,18 +87,17 @@ resource "github_repository_ruleset" "ottplay_roku_main" {
       require_last_push_approval        = true
       required_review_thread_resolution = true
     }
+    # The validators run from `check-0` and `check-1` inside the rendered quality
+    # gate, so GitHub names them `check-0 / BrightScript and package / Node 22.23.4`
+    # and `check-1 / scan / CodeQL Analysis`; the unprefixed names this ruleset
+    # required are produced by nothing and blocked every pull request. The gate's
+    # own `CI gate` job requires each of those validators and is a stable name,
+    # while a matrix name carries a Node version that a reviewed runner bump moves.
     required_status_checks {
       strict_required_status_checks_policy = true
-      dynamic "required_check" {
-        for_each = toset([
-          "BrightScript and package / Node 22.23.4",
-          "BrightScript and package / Node 24.22.1",
-          "scan / CodeQL Analysis",
-        ])
-        content {
-          context        = required_check.value
-          integration_id = 15368
-        }
+      required_check {
+        context        = "CI gate"
+        integration_id = 15368
       }
     }
   }
