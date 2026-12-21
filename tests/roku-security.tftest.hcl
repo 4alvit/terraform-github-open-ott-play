@@ -50,13 +50,11 @@ run "roku_requires_one_current_review_and_exact_publisher_bound_checks" {
       one(one(github_repository_ruleset.ottplay_roku_main.rules).pull_request).required_review_thread_resolution &&
       one(one(github_repository_ruleset.ottplay_roku_main.rules).required_status_checks).strict_required_status_checks_policy &&
       toset([for check in one(one(github_repository_ruleset.ottplay_roku_main.rules).required_status_checks).required_check : check.context]) == toset([
-        "BrightScript and package / Node 22.23.4",
-        "BrightScript and package / Node 24.22.1",
-        "scan / CodeQL Analysis",
+        "CI gate",
       ]) &&
       alltrue([for check in one(one(github_repository_ruleset.ottplay_roku_main.rules).required_status_checks).required_check : check.integration_id == 15368])
     )
-    error_message = "Roku must require one current approval and all three verified GitHub Actions checks, without substituting untrusted statuses."
+    error_message = "Roku must require one current approval and the gate that requires every verified GitHub Actions validator, without substituting untrusted statuses."
   }
   assert {
     condition = (

@@ -101,14 +101,16 @@ and creation of the bot team's repository write grant and default-branch ruleset
 investigate any unrelated update, deletion or replacement first. The write grant
 precedes the ruleset so the bot can supply its required review.
 
-The Roku policy requires one current approval, resolved conversations and the exact
-GitHub Actions checks `BrightScript and package / Node 22.23.4`, `BrightScript and
-package / Node 24.22.1`, and `scan / CodeQL Analysis` (publisher app 15368). It retains
-the shared organization-owner exception and prevents default-branch deletion and
-force pushes. The CodeQL check covers Actions, JavaScript helpers and Python tools;
-BrightScript and SceneGraph remain covered by the existing package/test jobs.
-After apply, read back the three checks, bot write permission and security settings;
-then require a fresh full plan with no changes.
+The Roku policy requires one current approval, resolved conversations and the gate's
+own `CI gate` check (publisher app 15368), which fails unless every validator in the
+quality gate ran and passed — the BrightScript matrix on both Node versions, the
+CodeQL analysis over Actions, JavaScript helpers and Python tools, and the package and
+SceneGraph jobs. The matrix checks are named `check-0 / BrightScript and package /
+Node …` because they run from the `check-0` caller job, so requiring that name meant
+requiring a context nothing produces, and a Node bump would move it again.
+It retains the shared organization-owner exception and prevents default-branch
+deletion and force pushes. After apply, read back the gate check, bot write
+permission and security settings; then require a fresh full plan with no changes.
 
 ### Security
 
